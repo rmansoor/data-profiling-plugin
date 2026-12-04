@@ -36,6 +36,14 @@ public class DataProfiling extends BaseStep implements StepInterface {
   public boolean init( StepMetaInterface smi, StepDataInterface sdi ) {
     meta = (DataProfilingMeta) smi;
     data = (DataProfilingData) sdi;
+    // License gate first: no connection, request or other side effect happens before it allows the run.
+    try {
+      PluginLicense.require( getStepname() );
+    } catch ( org.pentaho.di.core.exception.KettleException denied ) {
+      logError( denied.getMessage() );
+      setErrors( 1 );
+      return false;
+    }
     if ( !super.init( smi, sdi ) ) {
       return false;
     }
