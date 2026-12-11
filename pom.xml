@@ -6,7 +6,7 @@
 
   <groupId>com.crosswalkdata.pdi</groupId>
   <artifactId>data-profiling-plugin</artifactId>
-  <version>1.0.0-SNAPSHOT</version>
+  <version>0.1.0-SNAPSHOT</version>
   <name>Data Profiling plugin for PDI</name>
   <description>Data Profiling step for Pentaho Data Integration: per-field completeness, distinct counts, ranges, statistics, lengths, top values and patterns in one streaming pass.</description>
 
