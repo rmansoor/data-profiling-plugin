@@ -20,6 +20,9 @@ import java.util.List;
 /** Profiles the incoming rows in one pass and emits one profile row per field when the input ends. */
 public class DataProfiling extends BaseStep implements StepInterface {
 
+  /** The license allowance for this execution (CWDI-162). */
+  private PreviewCap previewCap = PreviewCap.NONE;
+
   private static final Class<?> PKG = DataProfilingMeta.class;
   /** Distinct values / patterns tracked exactly per field before frequencies become approximate. */
   static final int TRACK_LIMIT = 10_000;
@@ -36,6 +39,14 @@ public class DataProfiling extends BaseStep implements StepInterface {
   public boolean init( StepMetaInterface smi, StepDataInterface sdi ) {
     meta = (DataProfilingMeta) smi;
     data = (DataProfilingData) sdi;
+    // License gate first: no connection, request or other side effect happens before it allows the run.
+    try {
+      previewCap = PreviewCap.start( this );
+    } catch ( org.pentaho.di.core.exception.KettleException denied ) {
+      logError( denied.getMessage() );
+      setErrors( 1 );
+      return false;
+    }
     if ( !super.init( smi, sdi ) ) {
       return false;
     }
@@ -116,5 +127,18 @@ public class DataProfiling extends BaseStep implements StepInterface {
       out[ i ] = p.isFrequenciesApproximate();
       putRow( data.outputRowMeta, out );
     }
+  }
+
+  /**
+   * Not-licensed preview (CWDI-162): only the first PluginLicense.PREVIEW_ROWS incoming rows are profiled; the rest
+   * are read and dropped so the steps before this one can finish.
+   */
+  @Override
+  public Object[] getRow() throws org.pentaho.di.core.exception.KettleException {
+    Object[] row = super.getRow();
+    while ( row != null && !previewCap.admit() ) {
+      row = super.getRow();
+    }
+    return row;
   }
 }
