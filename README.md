@@ -33,3 +33,11 @@ whether to profile patterns. Metadata injection is supported.
 `samples/profile-incoming-orders.ktr` profiles the order feed from the [parquet-plugin](../parquet-plugin) samples
 (so it needs that plugin too) and writes `samples/output/orders_profile.csv`. Its statistics were checked against
 the same measures in SQL and match.
+
+## Plugin package (.hpk)
+
+CI also builds `data-profiling-plugin-<version>.hpk`, the package the Helix Plugin Manager installs (`pdi-plugins install`, Tray,
+the Helix server). Its manifest is [helix-plugin.json](helix-plugin.json); the build writes the version into it. The
+`kettle-lines` job checks that the plugin compiles to the same classes against every Kettle line the manifest names
+(9.4, 10.1, 11.1), so one package serves them all. The package is kept with the build artifacts only; it is not
+published or signed yet.
