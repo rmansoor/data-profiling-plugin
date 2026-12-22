@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 1,
+  "id": "data-profiling-plugin",
+  "name": "Data profiling",
+  "version": "0.0.0",
+  "vendor": "Helix",
+  "description": "Data Profiling step: profiles the incoming rows in one streaming pass.",
+  "kind": "pdi",
+  "license": "plugin.data-profiling",
+  "requires": {
+    "kettle": [
+      "9.4",
+      "10.1",
+      "11.1"
+    ],
+    "java": 11
+  },
+  "provides": {
+    "steps": [
+      "DataProfiling"
+    ]
+  }
+}
