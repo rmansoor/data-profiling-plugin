@@ -88,6 +88,7 @@ public class DataProfilingDialog extends BaseStepDialog implements StepDialogInt
     wCancel = new Button( shell, SWT.PUSH );
     wCancel.setText( msg( "System.Button.Cancel" ) );
     setButtonPositions( new Button[] { wOK, wGet, wCancel }, margin, null );
+    org.eclipse.swt.widgets.Control wLicense = com.crosswalkdata.di.trans.steps.dataprofiling.LicenseBanner.above( shell, wOK, margin );
 
     Label wlFields = new Label( shell, SWT.LEFT );
     wlFields.setText( msg( "DataProfilingDialog.Fields.Label" ) );
@@ -104,7 +105,7 @@ public class DataProfilingDialog extends BaseStepDialog implements StepDialogInt
     fd.left = new FormAttachment( 0, 0 );
     fd.top = new FormAttachment( wlFields, margin );
     fd.right = new FormAttachment( 100, 0 );
-    fd.bottom = new FormAttachment( wOK, -margin * 2 );
+    fd.bottom = new FormAttachment( wLicense, -margin * 2 );
     wFields.setLayoutData( fd );
 
     try {
